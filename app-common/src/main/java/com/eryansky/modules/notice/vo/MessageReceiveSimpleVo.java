@@ -31,6 +31,10 @@ public class MessageReceiveSimpleVo extends BaseEntity<MessageReceiveSimpleVo> {
      */
     private String userId;
     /**
+     * 用户Name
+     */
+    private String userName;
+    /**
      * 是否发送成功 ${@link YesOrNo}
      */
     private String isSend;
@@ -98,6 +102,14 @@ public class MessageReceiveSimpleVo extends BaseEntity<MessageReceiveSimpleVo> {
 
     public void setUserId(String userId) {
         this.userId = userId;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
     public String getIsSend() {
