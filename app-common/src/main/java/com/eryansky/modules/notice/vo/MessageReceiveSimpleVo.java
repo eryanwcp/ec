@@ -14,7 +14,14 @@ import java.util.Date;
  * @date 2016-03-14
  */
 public class MessageReceiveSimpleVo extends BaseEntity<MessageReceiveSimpleVo> {
+    /**
+     * 应用ID
+     */
     private String appId;
+    /**
+     * 应用名称
+     */
+    private String appName;
     /**
      * 消息ID
      */
@@ -22,7 +29,8 @@ public class MessageReceiveSimpleVo extends BaseEntity<MessageReceiveSimpleVo> {
     /**
      * 用户ID
      */
-    private String userId; /**
+    private String userId;
+    /**
      * 用户Name
      */
     private String userName;
@@ -70,6 +78,14 @@ public class MessageReceiveSimpleVo extends BaseEntity<MessageReceiveSimpleVo> {
 
     public void setAppId(String appId) {
         this.appId = appId;
+    }
+
+    public String getAppName() {
+        return appName;
+    }
+
+    public void setAppName(String appName) {
+        this.appName = appName;
     }
 
     public String getMessageId() {

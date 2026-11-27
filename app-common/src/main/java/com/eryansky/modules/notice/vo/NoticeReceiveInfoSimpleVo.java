@@ -28,6 +28,7 @@ public class NoticeReceiveInfoSimpleVo extends BaseEntity<NoticeReceiveInfoSimpl
     private String isReplyView;
 
     private String appId;
+    private String appName;
 
     /**
      * 用户
@@ -101,6 +102,14 @@ public class NoticeReceiveInfoSimpleVo extends BaseEntity<NoticeReceiveInfoSimpl
 
     public void setAppId(String appId) {
         this.appId = appId;
+    }
+
+    public String getAppName() {
+        return appName;
+    }
+
+    public void setAppName(String appName) {
+        this.appName = appName;
     }
 
     public String getUserId() {
