@@ -17,6 +17,7 @@
     <script type="text/javascript" th:inline="javascript">
         /*<![CDATA[*/
         var ctxAdmin = /*[[${ctxAdmin}]]*/ '';
+        var modelId = /*[[${model.id}]]*/ '';
         $(function(){
             var maxWidth = $(window).width();
             $.each($("#content").find("img"),function(i,img){
@@ -29,8 +30,24 @@
             });
             $("#content").find("img").parent().css({"text-indent":0});
             $("#content").find("table").css({"width":"100%","margin-left":0});
+            markReaded();
         });
 
+        function markReaded(){
+            $.ajax({
+                url: ctxAdmin + '/notice/markReaded',
+                type: 'post',
+                data: {ids: modelId},
+                dataType: 'json',
+                traditional: true,
+                success: function (data) {
+                    if (data.code === 1) {
+                    } else {
+                        console.log(data.msg);
+                    }
+                }
+            });
+        }
         function getImageWidth(url,callback){
             var img = new Image();
             img.src = url;

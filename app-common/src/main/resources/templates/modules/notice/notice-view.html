@@ -9,9 +9,13 @@
     <meta http-equiv="Cache-Control" content="no-store"/>
     <meta http-equiv="Pragma" content="no-cache"/>
     <meta http-equiv="Expires" content="0"/>
+    <!-- 基础脚本与样式库 -->
+    <script th:src="@{/static/js/jquery/jquery-1.12.4.min.js}" type="text/javascript"></script>
+    <script th:src="@{/static/js/jquery/jquery-migrate-1.4.1.min.js}" type="text/javascript"></script>
     <script type="text/javascript" th:inline="javascript">
         /*<![CDATA[*/
         var ctxAdmin = /*[[${ctxAdmin}]]*/ '';
+        var modelId = /*[[${model.id}]]*/ '';
         function init() {
             var parentDIv = window.parent.document.getElementById("notice_view_iframe");
             var contentY = document.getElementById("content");
@@ -34,6 +38,23 @@
                     }
                 }
             }
+            markReaded();
+        }
+
+        function markReaded(){
+            $.ajax({
+                url: ctxAdmin + '/notice/markReaded',
+                type: 'post',
+                data: {ids: modelId},
+                dataType: 'json',
+                traditional: true,
+                success: function (data) {
+                    if (data.code === 1) {
+                    } else {
+                        console.log(data.msg);
+                    }
+                }
+            });
         }
         function _download(fileId) {
             var annexFrame = document.getElementById("annexFrame");
