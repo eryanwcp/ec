@@ -370,7 +370,7 @@ public class Notice extends DataEntity<Notice> {
     }
 
     public String getHeadImageUrl() {
-        return DiskUtils.getFileUrl(headImage);
+        return DiskUtils.getFileSrcWithSuffix(headImage);
     }
 
     /**
