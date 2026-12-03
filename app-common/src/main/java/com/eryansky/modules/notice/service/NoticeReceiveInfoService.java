@@ -63,6 +63,7 @@ public class NoticeReceiveInfoService extends CrudService<NoticeReceiveInfoDao, 
         if (null != noticeQueryVo) {
             parameter.put("isTop", noticeQueryVo.getIsTop());
             parameter.put("type", noticeQueryVo.getType());
+            parameter.put("types", noticeQueryVo.getTypes());
             parameter.put("isRead", noticeQueryVo.getIsRead());
 
             if (noticeQueryVo.getStartTime() != null) {
