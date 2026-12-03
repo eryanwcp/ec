@@ -76,7 +76,7 @@ public class NoticeReceiveInfoService extends CrudService<NoticeReceiveInfoDao, 
         parameter.put(BaseInterceptor.DB_NAME, AppConstants.getJdbcType());
         page.autoResult(dao.findQueryListByUserId(parameter));
         page.getResult().forEach(noticeReceiveInfo -> {
-            noticeReceiveInfo.setHeadImageUrl(DiskUtils.getFileUrl(noticeReceiveInfo.getHeadImage()));
+            noticeReceiveInfo.setHeadImageUrl(DiskUtils.getFileSrcWithSuffix(noticeReceiveInfo.getHeadImage()));
             noticeReceiveInfo.setTypeView(DictionaryUtils.getDictionaryNameByDV(NoticeUtils.DIC_NOTICE, noticeReceiveInfo.getType(), noticeReceiveInfo.getType()));
             noticeReceiveInfo.setIsReadView(GenericEnumUtils.getDescriptionByValue(NoticeReadMode.class, noticeReceiveInfo.getIsRead(), noticeReceiveInfo.getIsRead()));
             noticeReceiveInfo.setIsReplyView(GenericEnumUtils.getDescriptionByValue(YesOrNo.class, noticeReceiveInfo.getIsReply(), noticeReceiveInfo.getIsReply()));
