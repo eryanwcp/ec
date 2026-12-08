@@ -199,6 +199,28 @@ public class AppUtils {
     }
 
     /**
+     * 判断字符串是否被URL编码
+     * 注意：此方法存在误判情况，见下文注意事项
+     */
+    public static boolean isUrlEncoded(String str) {
+        if (str == null || str.isEmpty()) {
+            return false;
+        }
+
+        try {
+            // 尝试解码
+            String decoded = EncodeUtils.urlDecode(str);
+            // 如果解码后与原串不同，说明原串包含编码字符
+            return !decoded.equals(str);
+        } catch (Exception e) {
+            // 如果解码抛出异常（如非法的%xx格式），通常意味着它是某种形式的编码串但格式错误，
+            // 或者它根本就不是合法的URL编码串。视业务需求而定，这里简单返回true或false均可，
+            // 通常非法格式视为“试图编码但失败”或“非纯文本”，建议根据具体场景处理。
+            return true;
+        }
+    }
+
+    /**
      * 去掉url中的路径，留下请求参数部分
      *
      * @param strURL url地址
