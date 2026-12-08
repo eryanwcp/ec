@@ -169,6 +169,10 @@ public class AppUtils {
         }
 
         public UrlBuilder append(String key, String value) {
+            return append(key,value,true);
+        }
+
+        public UrlBuilder append(String key, String value, boolean encodeParam) {
             if (StringUtils.isEmpty(url)) {
                 return this;
             }
@@ -179,8 +183,7 @@ public class AppUtils {
             } else {
                 sb.append(PARAMETERS_SEPARATOR);
             }
-//            sb.append(key).append(EQUAL_SIGN).append(value);
-            sb.append(key).append(EQUAL_SIGN).append(EncodeUtils.urlEncode(value));
+            sb.append(key).append(EQUAL_SIGN).append(encodeParam ? EncodeUtils.urlEncode(value) : value);
             this.url = sb.toString();
             return this;
         }
