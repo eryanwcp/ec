@@ -66,9 +66,9 @@ public class SystemMessageProvider implements SystemMessageAPI {
             String content = (String) map.get("content");
             String linkUrl = (String) map.get("linkUrl");
             String linkSSO = (String) map.get("linkSSO");
-            if (StringUtils.isNotBlank(linkUrl)){
-                linkUrl = EncodeUtils.urlDecode(linkUrl);
-            }
+//            if (StringUtils.isNotBlank(linkUrl)){
+//                linkUrl = EncodeUtils.urlDecode(linkUrl);
+//            }
             String date = (String) map.get("date");
             Date sendTime = DateUtils.parseDate(date);
             List<String> receiveIds = (List) map.get("receiveIds");
