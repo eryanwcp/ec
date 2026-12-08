@@ -206,7 +206,11 @@ public class AppUtils {
         if (str == null || str.isEmpty()) {
             return false;
         }
-
+        // 先判断有没有合法 %xx 序列
+        Pattern pattern = Pattern.compile("%[0-9a-fA-F]{2}");
+        if (!pattern.matcher(str).find()) {
+            return false;
+        }
         try {
             // 尝试解码
             String decoded = EncodeUtils.urlDecode(str);
