@@ -198,29 +198,30 @@ public class AppUtils {
         }
     }
 
+    // 预编译 %XX 十六进制转义序列匹配模式，避免每次调用重复编译
+    private static final Pattern URL_ENCODED_PATTERN = Pattern.compile("%[0-9a-fA-F]{2}");
+
     /**
-     * 判断字符串是否被URL编码
-     * 注意：此方法存在误判情况，见下文注意事项
+     * 判断字符串是否可能被 URL 编码
+     * 注意：此方法仍属于启发式判断，无法 100% 区分包含合法 %XX 的普通文本与真实编码串
      */
     public static boolean isUrlEncoded(String str) {
         if (str == null || str.isEmpty()) {
             return false;
         }
-        // 先判断有没有合法 %xx 序列
-        Pattern pattern = Pattern.compile("%[0-9a-fA-F]{2}");
-        if (!pattern.matcher(str).find()) {
+
+        // 1. 先检查是否存在合法的 %XX 序列，减少无效解码与异常开销
+        if (!URL_ENCODED_PATTERN.matcher(str).find()) {
             return false;
         }
+
         try {
-            // 尝试解码
+            // 2. 尝试解码，若结果发生变化则说明包含可解码的编码序列
             String decoded = EncodeUtils.urlDecode(str);
-            // 如果解码后与原串不同，说明原串包含编码字符
             return !decoded.equals(str);
         } catch (Exception e) {
-            // 如果解码抛出异常（如非法的%xx格式），通常意味着它是某种形式的编码串但格式错误，
-            // 或者它根本就不是合法的URL编码串。视业务需求而定，这里简单返回true或false均可，
-            // 通常非法格式视为“试图编码但失败”或“非纯文本”，建议根据具体场景处理。
-            return true;
+            // 3. 解码失败（如不完整的 UTF-8 多字节序列）视为不是有效的 URL 编码串
+            return false;
         }
     }
 
