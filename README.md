@@ -65,13 +65,13 @@ application-*.properties、config-*.properties、j2cache-*.properties、logback-
 
 ```bash
 # 本地 Docker 环境构建镜像
-mvn clean compile com.google.cloud.tools:jib-maven-plugin:3.5.2:dockerBuild -P docker
+mvn clean compile com.google.cloud.tools:jib-maven-plugin:3.5.4:dockerBuild -P docker
 
 # 生成离线 Tar 镜像包
-mvn package com.google.cloud.tools:jib-maven-plugin:3.5.2:buildTar -P docker
+mvn package com.google.cloud.tools:jib-maven-plugin:3.5.4:buildTar -P docker
 
 # 推送镜像至远程仓库
-mvn package com.google.cloud.tools:jib-maven-plugin:3.5.2:build -P docker
+mvn package com.google.cloud.tools:jib-maven-plugin:3.5.4:build -P docker
 
 #可选配置
 -DsendCredentialsOverHttp=true
