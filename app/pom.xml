@@ -17,7 +17,7 @@
 
     <properties>
         <maven.deploy.skip>true</maven.deploy.skip>
-        <velocity.version>2.4.1</velocity.version>
+        <velocity.version>2.5</velocity.version>
         <ckfinder.version>2.3</ckfinder.version>
         <sitemesh.version>2.5.0</sitemesh.version>
         <liquibase.version>4.33.0</liquibase.version>
