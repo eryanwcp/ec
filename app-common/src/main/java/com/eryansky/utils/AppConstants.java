@@ -897,7 +897,7 @@ public class AppConstants extends SysConstants {
     }
 
     /**
-     * REST IP访问白名单 每行一个或多个之间以";"分割
+     * REST 服务访问密钥 每行一个或多个之间以";"分割
      *
      * @return
      */
