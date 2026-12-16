@@ -897,6 +897,15 @@ public class AppConstants extends SysConstants {
     }
 
     /**
+     * REST 服务访问密钥 每行一个或多个之间以";"分割
+     *
+     * @return
+     */
+    public static List<String> getRestDefaultApiKeyList() {
+        return splitToList(getRestDefaultApiKey());
+    }
+
+    /**
      * REST IP白名单访问限制
      * @return
      */
