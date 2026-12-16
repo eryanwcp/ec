@@ -153,8 +153,8 @@ public class RestDefaultAuthorityInterceptor implements AsyncHandlerInterceptor 
                 return false;
             }
 
-            String defaultApiKey = AppConstants.getRestDefaultApiKey();
-            if (!defaultApiKey.equals(apiKey)) {
+            List<String> defaultApiKeys = AppConstants.getRestDefaultApiKeyList();
+            if (!defaultApiKeys.contains(apiKey)) {
                 notPermittedPermission(request, response, requestUrl, "未授权访问:Header['" + RPCUtils.HEADER_X_API_KEY + "']=" + apiKey, metadata.defaultEncryptResponseBody);
                 return false;
             }
