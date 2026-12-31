@@ -61,10 +61,6 @@
                 }
             }
         }
-        // function _download(fileId) {
-        //     var annexFrame = document.getElementById("annexFrame");
-        //     annexFrame.src = ctxAdmin + '/disk/fileDownload/' + fileId;
-        // }
         function _download(fileId) {
             var url = ctxAdmin + '/disk/fileDownload/' + fileId;
             var ua = navigator.userAgent || '';
@@ -102,6 +98,5 @@
                th:text="${file.name}">文件名</a>&nbsp;&nbsp;
         </div>
     </div>
-    <iframe id="annexFrame" src="" frameborder="no" style="padding: 0;border: 0;width: 100%;height: 50px;"></iframe>
 </body>
 </html>
